@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Apps</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .col {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .box {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+    }
+
+    pre {
+      background: #111;
+      color: #0f0;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+
+    details {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="col">
+  <div class="box">
+    <h2>App 1</h2>
+
+    <details open>
+      <summary>Basic</summary>
+      <div class="box">
+        <textarea id="a1b_input"></textarea>
+        <button onclick="send('/app-1/basic','a1b_input','a1b_out')">Run</button>
+        <pre id="a1b_out"></pre>
+      </div>
+    </details>
+
+    <details>
+      <summary>Advanced</summary>
+      <div class="box">
+        <textarea id="a1a_input"></textarea>
+        <button onclick="send('/app-1/advanced','a1a_input','a1a_out')">Run</button>
+        <pre id="a1a_out"></pre>
+      </div>
+    </details>
+  </div>
+
+  <div class="box">
+    <h2>App 2</h2>
+
+    <details>
+      <summary>Normalize</summary>
+      <div class="box">
+        <textarea id="a2n_input"></textarea>
+        <button onclick="send('/app-2/normalize','a2n_input','a2n_out')">Run</button>
+        <pre id="a2n_out"></pre>
+      </div>
+    </details>
+
+    <details>
+      <summary>Score</summary>
+      <div class="box">
+        <textarea id="a2s_input"></textarea>
+        <button onclick="send('/app-2/score','a2s_input','a2s_out')">Run</button>
+        <pre id="a2s_out"></pre>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+async function send(endpoint, inputId, outId) {
+  const input = document.getElementById(inputId).value;
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {"Content-Type":"application/x-www-form-urlencoded"},
+    body: "input=" + encodeURIComponent(input)
+  });
+
+  const data = await res.json();
+  document.getElementById(outId).innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>

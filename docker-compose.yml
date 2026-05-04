@@ -1,0 +1,36 @@
+services:
+  apps-with-clean-utils:
+    build: .
+    command: bundle exec ruby ui.rb
+    environment:
+      - MODE=clean
+    ports:
+      - "8001:8000"
+
+  apps-with-compromised-utils:
+    build: .
+    command: bundle exec ruby ui.rb
+    environment:
+      - MODE=compromised
+      - INJECTION_LOGIC_CONSOLE_LOGS=on
+    ports:
+      - "8002:8000"
+
+  apps-with-clean-utils-noisy:
+    build: .
+    command: bundle exec ruby ui.rb
+    environment:
+      - MODE=clean
+      - SYSTEM_NOISE_MOCKS=on
+    ports:
+      - "8003:8000"
+
+  apps-with-compromised-utils-noisy:
+    build: .
+    command: bundle exec ruby ui.rb
+    environment:
+      - MODE=compromised
+      - INJECTION_LOGIC_CONSOLE_LOGS=on
+      - SYSTEM_NOISE_MOCKS=on
+    ports:
+      - "8004:8000"
